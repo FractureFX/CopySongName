@@ -1,0 +1,35 @@
+{
+	"geode": "6.1.0",
+	"gd": {
+		"win": "2.2091",
+		"android": "2.2091",
+		"mac": "2.2091",
+		"ios": "2.2091"
+	},
+	"id": "fracturefx.copy-song-name",
+	"name": "Copy Song Name",
+	"version": "v1.0.0",
+	"developer": "FractureFX",
+	"description": "Copy the song name from the info page!",
+	"dependencies": {
+		"geode.node-ids": ">=v1.23.3"
+	},
+	"tags": ["offline", "interface", "enhancement", "music"],
+	"links": {
+		"source": "https://github.com/FractureFX/CopySongName"
+	},
+	"settings": {
+		"inWidget": {
+			"name": "Copy in Widget",
+			"type": "bool",
+			"description": "If true, allows song name to be copyable in song widgets.",
+			"default": true
+		},
+		"inSongInfoLayer": {
+			"name": "Copy in Song Info Page",
+			"type": "bool",
+			"description": "If true, allows song name to be copyable in song info pages.",
+			"default": true
+		}
+	}
+}
