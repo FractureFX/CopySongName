@@ -47,7 +47,6 @@ class $modify(MySongWidget, CustomSongWidget) {
 		menu->addChild(newBtn);
 		auto fixedPos = menu->convertToNodeSpace(songLabel->getParent()->convertToWorldSpace(oldPos));
 		newBtn->setPosition(fixedPos);
-		menu->updateLayout();
 		newBtn->setAnchorPoint({0, 0.5});
 
 		songLabel->setPosition(oldPos);
