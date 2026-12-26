@@ -17,6 +17,10 @@ class $modify(MySongWidget, CustomSongWidget) {
 			return;
 		}
 
+		if (auto nongMenu = this->getChildByID("fleym.nongd/nong-menu")) {
+			return;
+		}
+
 		if (auto old = this->getChildByID("copy-menu"_spr)) {
 			old->removeFromParent();
 		}
@@ -26,20 +30,12 @@ class $modify(MySongWidget, CustomSongWidget) {
 			return;
 		}
 
-		auto songObject = this->m_songInfoObject;
-		if (!songObject) {
-			return;
-		}
-
-		m_fields->songName = songObject->m_songName;
+		m_fields->songName = songLabel->getString();
 
 		auto oldPos = songLabel->getPosition();
 		auto oldScale = songLabel->getScale();
 
-		auto newMenu = CCMenu::create();
-		newMenu->setPosition({0,0});
-		this->addChild(newMenu);
-		newMenu->setID("copy-menu"_spr);
+		auto menu = this->m_buttonMenu;
 
 		auto newTitle = CCLabelBMFont::create(m_fields->songName.c_str(), "bigFont.fnt");
 		newTitle->setScale(oldScale);
@@ -48,8 +44,10 @@ class $modify(MySongWidget, CustomSongWidget) {
 		auto newBtn = CCMenuItemSpriteExtra::create(newTitle, this, menu_selector(MySongWidget::onNewBtn));
 		newBtn->setID("copy-button"_spr);
 
-		newMenu->addChild(newBtn);
-		newBtn->setPosition(oldPos);
+		menu->addChild(newBtn);
+		auto fixedPos = menu->convertToNodeSpace(songLabel->getParent()->convertToWorldSpace(oldPos));
+		newBtn->setPosition(fixedPos);
+		menu->updateLayout();
 		newBtn->setAnchorPoint({0, 0.5});
 
 		songLabel->setPosition(oldPos);
