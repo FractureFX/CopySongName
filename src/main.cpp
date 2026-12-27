@@ -12,8 +12,10 @@ class $modify(MySongWidget, CustomSongWidget) {
 	void updateSongInfo() {
 		CustomSongWidget::updateSongInfo();
 
-        Loader::get()->queueInMainThread([this]() {
-			auto nongMenu = this->getChildByID("fleym.nongd/nong-menu");
+		geode::Ref<MySongWidget> widgetRef = this;
+
+        Loader::get()->queueInMainThread([widgetRef]() {
+			auto nongMenu = widgetRef->getChildByID("fleym.nongd/nong-menu");
 			auto nongButton = nongMenu ? nongMenu->getChildByID("fleym.nongd/nong-button") : nullptr;
 			auto nongLabel = nongButton ? nongButton->getChildByID("fleym.nongd/song-name-label") : nullptr;
         	if (nongMenu && nongButton && nongLabel) {
@@ -25,27 +27,27 @@ class $modify(MySongWidget, CustomSongWidget) {
                 return;
             }
 
-            auto songLabel = this->m_songLabel;
+            auto songLabel = widgetRef->m_songLabel;
             if (!songLabel) {
             	return;
             }
 
-            m_fields->songName = songLabel->getString();
+            widgetRef->m_fields->songName = songLabel->getString();
 
             auto oldPos = songLabel->getPosition();
             auto oldScale = songLabel->getScale();
 
-            auto menu = this->m_buttonMenu;
+            auto menu = widgetRef->m_buttonMenu;
 
 			if (auto modButton = menu->getChildByID("copy-button"_spr)) {
 				modButton->removeFromParent();
 			}
 
-            auto newTitle = CCLabelBMFont::create(m_fields->songName.c_str(), "bigFont.fnt");
+            auto newTitle = CCLabelBMFont::create(widgetRef->m_fields->songName.c_str(), "bigFont.fnt");
             newTitle->setScale(oldScale);
             newTitle->setID("copy-label"_spr);
 
-            auto newBtn = CCMenuItemSpriteExtra::create(newTitle, this, menu_selector(MySongWidget::onNewBtn));
+            auto newBtn = CCMenuItemSpriteExtra::create(newTitle, widgetRef, menu_selector(MySongWidget::onNewBtn));
             newBtn->setID("copy-button"_spr);
 
             menu->addChild(newBtn);
