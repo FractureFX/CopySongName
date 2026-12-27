@@ -1,5 +1,5 @@
 # Copy Song Name
-This mod makes the level name copyable on song/level pages! Simply just click the song name to copy.
+This mod makes the song name copyable on song/level pages! Simply just click the song name to copy.
 
 *Note: Copying in song widgets is currently NOT compatible with the **"Old Popup Flow"** setting in the **Jukebox** mod. Copying in other menus is still supported however.*
 
